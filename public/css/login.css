@@ -1,0 +1,225 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0D2C2A;  /* deep teal - gelap tapi hangat, gak mainstream */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* tekstur halus di background biar gak polos banget */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(215, 165, 115, 0.08) 1.5px, transparent 1.5px);
+            background-size: 32px 32px;
+            pointer-events: none;
+        }
+
+        /* CARD LOGIN - Nuansa hangat & sophisticated */
+        .login-container {
+            background: #FEF7E8;  /* off-white dengan sentuhan krem, gak putih kaku */
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(215, 165, 115, 0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 440px;
+            transition: all 0.35s ease;
+        }
+
+        /* HEADER - warna terracotta/copper yang dalam */
+        .login-header {
+            background: #A65D3F;  /* warm terracotta, gak kayak biasa */
+            padding: 34px 28px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* aksen garis tipis di header */
+        .login-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background: #E6C8A0;
+            border-radius: 3px;
+        }
+
+        .login-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #FEF3E2;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            font-size: 13.5px;
+            font-weight: 400;
+            color: #F1DEC6;
+            letter-spacing: 0.3px;
+        }
+
+        /* BODY */
+        .login-body {
+            padding: 40px 34px 44px;
+        }
+
+        /* INPUT GROUP - desain lebih berkarakter */
+        .input-group {
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #A65D3F;
+            font-size: 18px;
+            width: 28px;
+            text-align: center;
+            transition: color 0.2s;
+            z-index: 2;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 16px 16px 44px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            border: none;
+            border-bottom: 1.5px solid #E2CFB5;
+            background: transparent;
+            outline: none;
+            transition: all 0.25s ease;
+            color: #2D3E3C;
+        }
+
+        .input-group input:focus {
+            border-bottom-color: #C4825C;
+        }
+
+        .input-group input:focus + i {
+            color: #C4825C;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .input-group input::placeholder {
+            color: #B8A58C;
+            font-weight: 400;
+            font-size: 13.5px;
+            letter-spacing: 0.2px;
+        }
+
+        /* TOMBOL LOGIN - warna berani tapi elegan (mustard olive) */
+        .btn-login {
+            width: 100%;
+            background: #2F5E5A;  /* sage teal yang mature */
+            border: none;
+            padding: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            color: #FEF7E8;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 28px;
+            letter-spacing: 0.6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 12px rgba(47, 94, 90, 0.25);
+        }
+
+        .btn-login i {
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        .btn-login:hover {
+            background: #1F4542;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(31, 69, 66, 0.3);
+        }
+
+        .btn-login:hover i {
+            transform: translateX(3px);
+        }
+
+        .btn-login:active {
+            transform: translateY(1px);
+        }
+
+        /* LINK BAWAH */
+        .additional-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 32px;
+            font-size: 12.5px;
+        }
+
+        .additional-links a {
+            color: #7F6B55;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .additional-links a i {
+            font-size: 11px;
+        }
+
+        .additional-links a:hover {
+            color: #A65D3F;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .login-body {
+                padding: 32px 24px 36px;
+            }
+            .login-header h1 {
+                font-size: 26px;
+            }
+            .btn-login {
+                padding: 13px;
+            }
+        }
+
+        /* ANIMASI MASUK */
+        @keyframes softRise {
+            0% {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container {
+            animation: softRise 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
